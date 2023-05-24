@@ -10,10 +10,10 @@
   "scripts": {
     "clean": "rimraf lib && rimraf api-interfaces && rimraf node_modules",
     "generate:proto": "tsx scripts/GenerateProto.ts",
-    "build:types": "ttsc --project tsconfig.json",
-    "build:javascript": "tsx scripts/Build.ts",
-    "build": "yarn build:types && yarn build:javascript",
-    "dev": "nodemon --watch src --ext ts,json --exec \"yarn build\""
+    "build:types": "node init && ttsc --project tsconfig.json",
+    "build:javascript": "node init && tsx scripts/Build.ts",
+    "build": "node init && yarn build:types && yarn build:javascript",
+    "dev": "node init && nodemon --watch src --ext ts,json --exec \"yarn build\""
   },
   "dependencies": {
     "@protobuf-ts/grpcweb-transport": "^2.8.2",

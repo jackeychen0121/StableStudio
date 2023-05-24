@@ -9,10 +9,10 @@
   ],
   "scripts": {
     "clean": "rimraf lib && rimraf node_modules",
-    "build:types": "ttsc --project tsconfig.json",
-    "build:javascript": "tsx scripts/Build.ts",
-    "build": "yarn build:types && yarn build:javascript",
-    "dev": "nodemon --watch src --ext ts,tsx,json --exec \"yarn build\""
+    "build:types": "node init && ttsc --project tsconfig.json",
+    "build:javascript": "node init && tsx scripts/Build.ts",
+    "build": "node init && yarn build:types && yarn build:javascript",
+    "dev": "node init && nodemon --watch src --ext ts,tsx,json --exec \"yarn build\""
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^5.33.1",
